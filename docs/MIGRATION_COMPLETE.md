@@ -87,7 +87,7 @@ All tables have RLS enabled with policies:
 ### **Supabase Configuration:**
 
 - **Project URL:** `https://szrxgxvypusvkkyykrjz.supabase.co`
-- **Anon Key:** `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+- **Anon Key:** supplied with `--dart-define=SUPABASE_ANON_KEY` (see README)
 - **Project ID:** `szrxgxvypusvkkyykrjz`
 
 ### **Key Changes:**

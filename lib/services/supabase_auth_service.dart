@@ -144,7 +144,7 @@ class AuthService {
         print('   The profiles table doesn\'t exist in your Supabase database');
         print('   Please run the SQL setup file to create required tables');
         print(
-          '   Go to: https://supabase.com/dashboard/project/szrxgxvypusvkkyykrjz',
+          '   Go to: your Supabase dashboard (Project Settings > API)',
         );
       }
 
@@ -313,7 +313,7 @@ class AuthService {
           'Database setup required. Please contact support or check your connection.';
       print('❌ DATABASE SCHEMA ERROR: Tables may not be created yet');
       print(
-        '   Go to: https://supabase.com/dashboard/project/szrxgxvypusvkkyykrjz',
+        '   Go to: your Supabase dashboard (Project Settings > API)',
       );
       print('   Execute the SQL setup file to create required tables');
     } else {
