@@ -16,7 +16,11 @@ import 'generated/l10n/app_localizations.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Supabase with real configuration
+  if (!SupabaseConfig.isConfigured) {
+    runApp(const _ConfigureSupabaseApp());
+    return;
+  }
+
   await Supabase.initialize(
     url: SupabaseConfig.url,
     anonKey: SupabaseConfig.anonKey,
@@ -26,6 +30,31 @@ void main() async {
   await initializeServiceLocator();
 
   runApp(const TelemedApp());
+}
+
+/// Shown when the app was built without Supabase settings.
+class _ConfigureSupabaseApp extends StatelessWidget {
+  const _ConfigureSupabaseApp();
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Supabase is not configured.\n\n'
+              'Build with --dart-define=SUPABASE_URL=... '
+              'and --dart-define=SUPABASE_ANON_KEY=...',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class TelemedApp extends StatelessWidget {
@@ -254,7 +283,7 @@ class ConsultationHomeScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Update YOUR_AGORA_APP_ID in agora_config.dart\nand YOUR_SUPABASE_URL in main.dart',
+                        'Build with --dart-define=AGORA_APP_ID=...\nand the SUPABASE_URL / SUPABASE_ANON_KEY defines',
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.orange[700],

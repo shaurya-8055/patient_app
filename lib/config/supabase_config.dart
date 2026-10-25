@@ -1,8 +1,13 @@
+/// Supabase connection settings, supplied at build time:
+///
+///   flutter run --dart-define=SUPABASE_URL=https://<ref>.supabase.co \
+///               --dart-define=SUPABASE_ANON_KEY=<anon public key>
+///
+/// The anon key is meant to ship in clients, but it is only safe when
+/// Row Level Security is enabled on every table.
 class SupabaseConfig {
-  static const String url = 'https://szrxgxvypusvkkyykrjz.supabase.co';
-  
-  // IMPORTANT: Get the correct API key from your Supabase dashboard
-  // Go to: https://supabase.com/dashboard/project/szrxgxvypusvkkyykrjz
-  // Settings → API → Copy "anon public" key
-  static const String anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cnhneHZ5cHVzdmtreXlrcmp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY5Njc1OTYsImV4cCI6MjA3MjU0MzU5Nn0.TstXQFx1QKFaKrF_QwlpABfH9WxxEPmRwxS9f9ASWC0';
+  static const String url = String.fromEnvironment('SUPABASE_URL');
+  static const String anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  static bool get isConfigured => url.isNotEmpty && anonKey.isNotEmpty;
 }
