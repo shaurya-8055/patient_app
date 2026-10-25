@@ -9,7 +9,7 @@ import 'package:matcher/matcher.dart' as matcher;
 
 /// Test database class that uses in-memory SQLite
 class TestLocalDatabase extends LocalDatabase {
-  TestLocalDatabase() : super.test();
+  TestLocalDatabase() : super.forTesting(NativeDatabase.memory());
 }
 
 void main() {

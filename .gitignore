@@ -141,8 +141,6 @@ integration_test/reports/
 **/l10n/intl_*.arb
 **/l10n/app_localizations*.dart
 
-# Agora SDK (if contains sensitive keys)
-**/agora_config.dart
 
 # Temporary files
 *.tmp

@@ -5805,7 +5805,18 @@ class $$LocalPatientProfilesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$LocalPatientProfilesTable, LocalPatientProfile>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $LocalPatientProfilesTable,
+                    LocalPatientProfile
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -6337,7 +6348,16 @@ class $$LocalDoctorsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$LocalDoctorsTable, LocalDoctor>(table),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $LocalDoctorsTable,
+                    LocalDoctor
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -6792,7 +6812,16 @@ class $$LocalAppointmentsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$LocalAppointmentsTable, LocalAppointment>(table),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $LocalAppointmentsTable,
+                    LocalAppointment
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -7230,7 +7259,18 @@ class $$LocalHealthRecordsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$LocalHealthRecordsTable, LocalHealthRecord>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $LocalHealthRecordsTable,
+                    LocalHealthRecord
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -7539,7 +7579,16 @@ class $$SyncOperationsTableTableManager
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$SyncOperationsTable, SyncOperation>(table),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $SyncOperationsTable,
+                    SyncOperation
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -7726,7 +7775,16 @@ class $$LocalAppSettingsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$LocalAppSettingsTable, LocalAppSetting>(table),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $LocalAppSettingsTable,
+                    LocalAppSetting
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

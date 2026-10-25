@@ -1,10 +1,9 @@
 import 'dart:io';
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
-import 'package:sqlite3/sqlite3.dart';
-import 'package:sqlite3_flutter_libs/sqlite3_flutter_libs.dart';
 
 import 'tables.dart';
 
@@ -24,8 +23,8 @@ part 'local_database.g.dart';
 class LocalDatabase extends _$LocalDatabase {
   LocalDatabase() : super(_openConnection());
 
-  // Test constructor for in-memory database
-  LocalDatabase.test() : super(NativeDatabase.memory(logStatements: true));
+  // Test constructor, e.g. LocalDatabase.forTesting(NativeDatabase.memory())
+  LocalDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 1;
@@ -444,6 +443,7 @@ class LocalDatabase extends _$LocalDatabase {
 
   /// Get database file size
   Future<int> getDatabaseSize() async {
+    if (kIsWeb) return 0; // stored in the browser, no file to measure
     final file = File(await _getDatabasePath());
     if (await file.exists()) {
       return await file.length();
@@ -463,20 +463,15 @@ Future<String> _getDatabasePath() async {
   return p.join(dbFolder.path, 'telemed_local.db');
 }
 
-/// Open database connection
-LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    // Make sure the sqlite3 library is available
-    if (Platform.isAndroid) {
-      await applyWorkaroundToOpenSqlite3OnOldAndroidVersions();
-    }
-
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'telemed_local.db'));
-
-    // Make sqlite3 pick a more suitable location for temporary files
-    sqlite3.tempDirectory = (await getTemporaryDirectory()).path;
-
-    return NativeDatabase.createInBackground(file, logStatements: true);
-  });
+/// Open database connection: a file on mobile/desktop, sqlite3 WASM in the
+/// browser (web/sqlite3.wasm and web/drift_worker.js, from drift's release).
+QueryExecutor _openConnection() {
+  return driftDatabase(
+    name: 'telemed_local',
+    native: const DriftNativeOptions(databasePath: _getDatabasePath),
+    web: DriftWebOptions(
+      sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+      driftWorker: Uri.parse('drift_worker.js'),
+    ),
+  );
 }
