@@ -522,15 +522,12 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- =============================================
--- 9. INSERT DEFAULT ADMIN USER (OPTIONAL)
+-- 9. ADMIN USER CHECK
 -- =============================================
 
--- This section creates a default admin user for initial setup
--- Remove or modify this section based on your needs
+-- No default admin is created; this only reports whether one exists.
 
 DO $$
-DECLARE
-    admin_user_id UUID;
 BEGIN
     -- Only create if no admin exists
     IF NOT EXISTS (
@@ -538,27 +535,8 @@ BEGIN
         WHERE role = 'admin' AND is_verified = true
     ) THEN
         RAISE NOTICE 'No admin user found. You can create one manually after setup.';
-        -- Uncomment and modify the following to create a default admin:
-        
-        -- INSERT INTO auth.users (id, instance_id, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-        -- VALUES (
-        --     gen_random_uuid(),
-        --     '00000000-0000-0000-0000-000000000000',
-        --     'admin@telemed.com',
-        --     crypt('admin123', gen_salt('bf')),
-        --     NOW(),
-        --     NOW(),
-        --     NOW()
-        -- ) RETURNING id INTO admin_user_id;
-        
-        -- INSERT INTO public.profiles (id, full_name, email, phone_number, user_role, role_verified, account_verified)
-        -- VALUES (admin_user_id, 'System Administrator', 'admin@telemed.com', '+91-9999999999', 'admin', true, true);
-        
-        -- INSERT INTO public.user_roles (user_id, role, is_verified, verification_status, assigned_by)
-        -- VALUES (admin_user_id, 'admin', true, 'approved', admin_user_id);
-        
-        -- INSERT INTO public.admin_profiles (user_id, admin_level, department, employee_id)
-        -- VALUES (admin_user_id, 'super', 'System Administration', 'ADMIN001');
+        -- Create the first admin through Supabase Auth (dashboard or signup),
+        -- then insert their rows into profiles / user_roles / admin_profiles.
     END IF;
 END $$;
 
